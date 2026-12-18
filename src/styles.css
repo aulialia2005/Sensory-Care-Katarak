@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-y: #ffd23f;            --color-y-soft: #ffd23f1f;     --color-ink: #15161a;          --color-panel: #1e2026;        --color-soft: #272a31;         --color-line: #33363f;         --color-cream: #f4f3ee;        --color-mute: #a7a9b2;         --color-ok: #4ade80;
+  --color-bad: #f87171;
+  --font-sans: 'Lexend', system-ui, sans-serif;
+}
+
+:root { --scale: 1; }
+html { font-size: calc(17px * var(--scale)); }
+
+@layer base {
+  body { @apply bg-[#0e0f12] text-cream font-sans antialiased; -webkit-tap-highlight-color: transparent; }
+  button { @apply cursor-pointer transition duration-150; }
+  button:focus-visible { @apply outline-3 outline-y outline-offset-2; }
+}
+
+@layer components {
+  .app { @apply relative mx-auto min-h-dvh max-w-[480px] bg-ink pb-28 shadow-2xl; }
+  .page { @apply flex flex-col gap-5 px-5 py-6; }
+
+    .header { @apply flex items-start gap-3.5; }
+  .header h1 { @apply text-[1.3rem] font-bold leading-tight text-cream; }
+  .header p { @apply mt-0.5 text-[.88rem] leading-snug text-mute; }
+  .header .grow { @apply flex-1; }
+  .icon-box { @apply grid size-[52px] flex-none place-items-center rounded-2xl bg-y-soft text-y; }
+  button.icon-box { @apply bg-soft text-cream ring-1 ring-line hover:bg-line; }
+
+    .card { @apply rounded-3xl bg-panel p-5 ring-1 ring-line; }
+  .hero-art { @apply relative mb-5 grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#ffd23f2e,transparent_60%),linear-gradient(135deg,#2a281f,#1a1b20)] ring-1 ring-line; }
+  .hero { @apply relative overflow-hidden; }
+  .hero::before { content: ''; @apply pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-y/10 blur-3xl; }
+  .badge { @apply mb-3 inline-flex items-center gap-1.5 rounded-full bg-y-soft px-3 py-1.5 text-[.8rem] font-semibold text-y; }
+  .title-xl { @apply mb-2 text-[1.6rem] font-bold leading-[1.2] text-cream; }
+  .lead { @apply text-base leading-relaxed text-cream/90; }
+
+  .btn { @apply mt-3 flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl text-[1.05rem] font-semibold active:scale-[.98]; }
+  .btn.primary { @apply bg-y text-[#1a1a1a] shadow-[0_6px_20px_-6px_#ffd23f80] hover:brightness-105; }
+  .btn.outline { @apply bg-soft text-cream ring-1 ring-line hover:bg-line; }
+
+  .section-title { @apply text-[1.15rem] font-bold text-cream; }
+
+  .grid2 { @apply grid grid-cols-2 gap-3; }
+  .tile { @apply flex min-h-[150px] flex-col gap-3 rounded-3xl bg-panel p-4 text-left ring-1 ring-line hover:ring-y/50 active:scale-[.98]; }
+  .tile-icon { @apply grid size-[50px] place-items-center rounded-2xl bg-y-soft text-y; }
+  .tile b { @apply text-[1.02rem] font-semibold leading-tight text-cream; }
+  .tile span { @apply text-[.84rem] text-mute; }
+
+  .row-item { @apply flex w-full items-center gap-3.5 rounded-2xl bg-panel p-3.5 text-left ring-1 ring-line; }
+  button.row-item { @apply hover:ring-y/50 active:scale-[.99]; }
+  .row-item .num { @apply grid size-12 flex-none place-items-center rounded-xl bg-y-soft font-bold text-y; }
+  .row-item b { @apply block text-[1.02rem] font-semibold text-cream; }
+  .row-item small { @apply text-[.84rem] text-mute; }
+
+    .points { @apply flex list-none flex-col gap-2.5; }
+  .points li { @apply flex items-start gap-3 rounded-2xl bg-soft px-4 py-3 leading-relaxed; }
+  .points .dot { @apply grid size-7 flex-none place-items-center rounded-full bg-y text-[.8rem] font-bold text-[#1a1a1a]; }
+  .note { @apply rounded-2xl bg-y-soft px-4 py-3.5 leading-relaxed text-cream ring-1 ring-y/25; }
+  .danger { @apply rounded-2xl bg-bad/10 p-4 leading-relaxed text-[#fde2e2] ring-1 ring-bad/40; }
+  .danger b { @apply mb-1 block text-[1.02rem] text-bad; }
+
+  .topbar { @apply flex items-center gap-3; }
+  .topbar h2 { @apply flex-1 text-[1.25rem] font-bold leading-tight text-cream; }
+  .round-btn { @apply grid size-[52px] flex-none place-items-center rounded-2xl bg-soft text-cream ring-1 ring-line hover:bg-line; }
+
+    .nav { @apply fixed bottom-0 left-1/2 z-10 grid w-full max-w-[480px] -translate-x-1/2 grid-cols-4 gap-1 border-t border-line bg-ink/95 px-2 pt-2 pb-3 backdrop-blur; }
+  .nav button { @apply flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 py-2 text-[.74rem] font-medium text-mute hover:text-cream; }
+  .nav button.active { @apply bg-y-soft text-y; }
+
+    .game-stage { @apply flex flex-col items-stretch gap-5; }
+  .progress { @apply flex items-center justify-between rounded-2xl bg-panel px-4 py-3 text-[1rem] font-semibold text-cream ring-1 ring-line; }
+  .progress > :last-child { @apply text-y; }
+  .question { @apply text-center text-[1.4rem] font-bold leading-snug text-cream; }
+  .big-display { @apply grid aspect-square max-h-[300px] place-items-center rounded-3xl bg-[#f7f6f1] shadow-inner ring-1 ring-line; }
+  .answers { @apply grid grid-cols-2 gap-3; }
+  .ans { @apply min-h-[72px] rounded-2xl bg-panel p-2.5 text-[1.12rem] font-semibold text-cream ring-1 ring-line hover:ring-y/50; }
+  .ans.correct { @apply bg-ok text-[#0f2a18] ring-ok; }
+  .ans.wrong { @apply bg-bad text-[#2a0f0f] ring-bad; }
+  .feedback { @apply flex min-h-[1.6em] items-center justify-center gap-2 text-center text-[1.2rem] font-bold; }
+  .feedback.ok { @apply text-ok; }
+  .feedback.no { @apply text-bad; }
+
+  .color-grid { @apply grid grid-cols-2 gap-3.5; }
+  .color-btn { @apply aspect-square rounded-3xl ring-1 ring-black/20; }
+  .color-btn.correct { @apply ring-[6px] ring-cream; }
+  .color-btn.wrong { @apply opacity-30; }
+
+  .memory-grid { @apply grid grid-cols-3 gap-3; }
+  .mem { @apply grid aspect-square place-items-center rounded-2xl bg-soft text-4xl font-bold text-y ring-1 ring-line; }
+  .mem.open { @apply bg-[#f7f6f1]; }
+  .mem.done { @apply bg-ok/20 ring-2 ring-ok; }
+
+  .play-btn { @apply mx-auto grid size-[180px] place-items-center rounded-full bg-y text-[1.1rem] font-bold text-[#1a1a1a] shadow-[0_0_0_12px_#ffd23f1f,0_10px_30px_-8px_#ffd23f80] active:scale-[.96]; }
+  .tap-count { @apply text-center text-5xl font-bold text-y; }
+
+  .result { @apply flex flex-col items-center gap-3 text-center text-y; }
+  .result .score { @apply text-6xl font-bold text-cream; }
+
+    .overlay { @apply fixed inset-0 z-20 grid items-end justify-items-center bg-black/70 backdrop-blur-sm; }
+  .sheet { @apply flex w-full max-w-[480px] flex-col gap-4 rounded-t-3xl bg-panel px-5 pt-6 pb-9 ring-1 ring-line; }
+  .seg { @apply grid grid-cols-3 gap-2 rounded-2xl bg-soft p-1.5; }
+  .seg button { @apply min-h-[54px] rounded-xl font-semibold text-mute hover:text-cream; }
+  .seg button.on { @apply bg-y text-[#1a1a1a]; }
+
+  .stat-row { @apply grid grid-cols-2 gap-3; }
+  .stat { @apply rounded-2xl bg-panel p-4 text-center text-[.9rem] text-mute ring-1 ring-line; }
+  .stat b { @apply block text-[1.9rem] font-bold text-y; }
+  .empty { @apply p-5 text-center leading-relaxed text-mute; }
+  .small { @apply text-[.84rem] leading-snug text-mute; }
+
+    .bar { @apply h-2.5 w-full overflow-hidden rounded-full bg-soft; }
+  .bar > span { @apply block h-full rounded-full bg-gradient-to-r from-y to-[#ffa94d] transition-all duration-500; }
+  .chips { @apply flex gap-2 overflow-x-auto; }
+  .chip { @apply min-h-11 flex-none rounded-full bg-soft px-4 text-[.9rem] font-medium text-mute ring-1 ring-line; }
+  .chip.on { @apply bg-y text-[#1a1a1a] ring-y; }
+  .tag { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[.75rem] font-semibold; }
+  .tip-card { @apply flex gap-3.5 rounded-3xl bg-gradient-to-br from-[#2b2a22] to-panel p-4 ring-1 ring-y/20; }
+  .continue { @apply flex items-center gap-3.5 rounded-3xl bg-panel p-4 text-left ring-1 ring-line hover:ring-y/50; }
+  .chart { @apply flex h-36 items-end justify-center gap-3 rounded-2xl bg-panel p-4 ring-1 ring-line; }
+  .chart .col { @apply flex max-w-11 flex-1 flex-col items-center justify-end gap-1.5 h-full; }
+  .chart .col i { @apply block w-full rounded-t-lg bg-gradient-to-t from-y/40 to-y; }
+  .chart .col small { @apply text-[.7rem] text-mute; }
+  .dots { @apply flex gap-1.5; }
+  .dots span { @apply h-2 flex-1 rounded-full bg-soft; }
+  .dots span.on { @apply bg-y; }
+  .ring-score { @apply relative grid size-40 place-items-center; }
+  .pager { @apply grid grid-cols-2 gap-3; }
+  .pager button { @apply flex min-h-[60px] items-center gap-2 rounded-2xl bg-panel px-4 text-left text-[.92rem] font-semibold text-cream ring-1 ring-line hover:ring-y/50; }
+}
